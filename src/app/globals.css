@@ -1,26 +1,206 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-accent-green: #1af08d;
+  --color-accent-red: #ff6b5c;
+  --color-accent-amber: #ffc066;
+  --color-foreground: #f3f3ef;
+  --color-foreground-inverse: #060606;
+  --color-text-primary: #f7f7f0;
+  --color-text-secondary: #b7bab4;
+  --color-text-tertiary: #717571;
+  --color-border: #1b1c1b;
+  --color-border-primary: #1f2120;
+  --color-border-strong: #3f403f;
+  --color-secondary: #101212;
+  --color-secondary-hover: #181a1a;
+  --color-bg-page: #050505;
+  --color-bg-surface: #0d0d0d;
+  --color-bg-input: #111211;
+  --color-danger: #ff6b5c;
+  --color-danger-hover: #f15547;
+  --color-page: #050505;
+  --color-ghost-hover: #141414;
+  --color-outline-hover: #141414;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-mono:
+      var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco,
+      Consolas, "Liberation Mono", "Courier New", monospace;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+/* --------------------------------------------------------------------------
+   Utilitários de cor – classes equivalentes às variáveis declaradas em @theme
+   Mantêm o mapeamento textual usado no Pencil (text-primary, bg-input, etc.)
+---------------------------------------------------------------------------- */
+
+@layer utilities {
+  .text-primary {
+    color: var(--color-text-primary);
+  }
+
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .text-tertiary {
+    color: var(--color-text-tertiary);
+  }
+
+  .bg-surface {
+    background-color: var(--color-bg-surface);
+  }
+
+  .bg-input {
+    background-color: var(--color-bg-input);
+  }
+
+  .bg-page {
+    background-color: var(--color-bg-page);
+  }
+
+  .border-primary {
+    border-color: var(--color-border-primary);
+  }
+
+  .border-strong {
+    border-color: var(--color-border-strong);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Botões – documentação centralizada das classes utilizadas em buttonVariants
+   Base: .btn-base => alinhamento, tipografia, foco, disabled
+   Variants: cores derivadas do layout do Pencil (accent-green como padrão)
+   Sizes: altura e espaçamento padronizados (sm, md, lg, icon)
+   Auxiliares: .btn-full-width para ocupar a largura total
+---------------------------------------------------------------------------- */
+
+@layer components {
+  .btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0.625rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-foreground-inverse);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      filter 150ms ease;
+  }
+
+  .btn-base:focus-visible {
+    outline: 2px solid var(--color-accent-green);
+    outline-offset: 2px;
+  }
+
+  .btn-base:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .btn-variant-primary {
+    background-color: var(--color-accent-green);
+    color: var(--color-foreground-inverse);
+  }
+
+  .btn-variant-primary:not(:disabled):hover {
+    filter: brightness(0.95);
+  }
+
+  .btn-variant-secondary {
+    border-color: var(--color-border);
+    background-color: var(--color-secondary);
+    color: var(--color-foreground);
+  }
+
+  .btn-variant-secondary:not(:disabled):hover {
+    background-color: var(--color-secondary-hover);
+  }
+
+  .btn-variant-outline {
+    border-color: var(--color-border);
+    background-color: transparent;
+    color: var(--color-foreground);
+  }
+
+  .btn-variant-outline:not(:disabled):hover {
+    background-color: var(--color-outline-hover);
+  }
+
+  .btn-variant-ghost {
+    background-color: transparent;
+    color: var(--color-foreground);
+  }
+
+  .btn-variant-ghost:not(:disabled):hover {
+    background-color: var(--color-ghost-hover);
+  }
+
+  .btn-variant-danger {
+    background-color: var(--color-danger);
+    color: #ffffff;
+  }
+
+  .btn-variant-danger:not(:disabled):hover {
+    background-color: var(--color-danger-hover);
+  }
+
+  .btn-variant-link {
+    background-color: transparent;
+    padding: 0;
+    color: var(--color-accent-green);
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+
+  .btn-variant-link:not(:disabled):hover {
+    text-decoration: underline;
+  }
+
+  .btn-size-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .btn-size-md {
+    padding: 0.625rem 1.5rem;
+    font-size: 13px;
+  }
+
+  .btn-size-lg {
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+  }
+
+  .btn-size-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  .btn-full-width {
+    width: 100%;
+  }
 }
